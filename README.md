@@ -83,12 +83,12 @@ Malformed allowlist entries (absolute paths or paths containing `..`) are treate
 
 **Summary Table:**
 
-| Priority | Condition                                                         | Outcome                       |
-|----------|-------------------------------------------------------------------|-------------------------------|
-| 1        | `.` (clone root) has repository markers                                 | Use repository root                 |
-| 2        | `TestGeneration/` exists and has repository markers                     | Use `TestGeneration/`         |
-| 3        | None matched; `ATP_TESTS_IGNORE_STRUCTURE=true`                   | Use repository root (with warning)  |
-| 4        | None matched; no ignore flag                                      | Error, job fails              |
+| Priority | Condition                                            | Outcome                             |
+|----------|------------------------------------------------------|-------------------------------------|
+| 1        | `.` (clone root) has repository markers              | Use repository root                 |
+| 2        | `TestGeneration/` exists and has repository markers  | Use `TestGeneration/`               |
+| 3        | None matched; `ATP_TESTS_IGNORE_STRUCTURE=true`      | Use repository root (with warning)  |
+| 4        | None matched; no ignore flag                         | Error, job fails                    |
 
 See `scripts/git-clone.sh` for implementation details.
 
@@ -151,11 +151,11 @@ To debug a test using Playwright trace:
 The runner can stamp every request your test makes with B3 trace headers, so a tail-sampling collector can group the
 calls one Playwright test makes under a single trace.
 
-| Header         | Value                                               | Scope                               |
-|----------------|------------------------------------------------------|---------------------------------------|
-| `X-B3-TraceId` | `<PROJECT_ID><RUN_ID><testcase_id>` (13 characters) | Fixed for one test, across retries    |
-| `X-B3-SpanId`  | 16 lowercase hex characters                          | Fresh on every intercepted request    |
-| `X-B3-Sampled` | `1`                                                  | Always                                |
+| Header         | Value                                               | Scope                              |
+|----------------|-----------------------------------------------------|------------------------------------|
+| `X-B3-TraceId` | `<PROJECT_ID><RUN_ID><testcase_id>` (13 characters) | Fixed for one test, across retries |
+| `X-B3-SpanId`  | 16 lowercase hex characters                         | Fresh on every intercepted request |
+| `X-B3-Sampled` | `1`                                                 | Always                             |
 
 `PROJECT_ID` and `RUN_ID` are used as-is from the orchestrator; `testcase_id` is derived from Playwright's own
 `testInfo.testId`, so it stays the same across retries of one test.
