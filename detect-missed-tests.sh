@@ -30,7 +30,8 @@ _detect_missed_tests() {
 
   # Playwright emits: "Running 109 tests using 4 workers"
   local expected_count
-  expected_count=$(grep -oP 'Running \K[0-9]+(?= tests? using)' "$log_file" \
+  expected_count=$(sed '/^[[:space:]]*Executing command:.*playwright merge-reports/,$d' "$log_file" \
+    | grep -oP 'Running \K[0-9]+(?= tests? using)' \
     | awk '{s+=$1} END{if(NR>0) print s}')
 
   if [ -z "$expected_count" ]; then
