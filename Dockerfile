@@ -58,9 +58,15 @@ RUN npm install -g npm@11.21.3 --no-fund --no-audit
 # while Kubernetes can still run the container as USER 1007 via owner perms.
 # Group-writable /etc/passwd lets the entrypoint register the arbitrary UID.
 # Microsoft Edge is not bundled in the official Playwright Docker image.
-RUN npm set strict-ssl=false && \
+# NODE_AUTH_TOKEN (GITHUB_TOKEN in CI) reads @netcracker/* from GitHub Packages during npm ci.
+ARG NODE_AUTH_TOKEN
+RUN if [ -n "${NODE_AUTH_TOKEN}" ]; then \
+      printf '\n//npm.pkg.github.com/:_authToken=%s\n' "${NODE_AUTH_TOKEN}" >> .npmrc; \
+    fi && \
+    npm set strict-ssl=false && \
     npm init -y && \
     npm ci && \
+    sed -i '/npm\.pkg\.github\.com\/:_authToken=/d' .npmrc && \
     npx playwright install msedge && \
     rm -rf /var/lib/apt/lists/* "$HOME_EX/.npm" && \
     chown -R runner:runner "$HOME_EX" && \
