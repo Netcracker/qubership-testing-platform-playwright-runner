@@ -59,6 +59,14 @@ spec:
             value: "{{ .Values.CURRENT_TIME }}"
           - name: ATP_STORAGE_BUCKET
             value: "{{ .Values.ATP_STORAGE_BUCKET }}"
+          - name: ATP_STORAGE_GCS_PROJECT
+            value: "{{ .Values.ATP_STORAGE_GCS_PROJECT }}"
+          - name: ATP_STORAGE_GCS_CONSOLE_URL
+            value: "{{ .Values.ATP_STORAGE_GCS_CONSOLE_URL }}"
+          - name: STORAGE_PREFLIGHT
+            value: "{{ .Values.STORAGE_PREFLIGHT }}"
+          - name: STORAGE_DEBUG
+            value: "{{ .Values.STORAGE_DEBUG }}"
           - name: ENABLE_JIRA_INTEGRATION
             value: "{{ .Values.ENABLE_JIRA_INTEGRATION }}"
           - name: EXPECTED_PASS_RATE
